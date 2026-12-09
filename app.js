@@ -1,5 +1,4 @@
 const express = require('express');
-app.set('trust proxy', 1);
 const path = require('path');
 const cors = require('cors');
 const morgan = require('morgan');
@@ -22,6 +21,7 @@ dotenv.config();
 
 const sessionSecret = getSessionSecret();
 const app = express();
+app.set('trust proxy', 1);
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
