@@ -1,0 +1,127 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "SkillNexa QA - dependency check",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"ls",
+				"--depth=0"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SkillNexa QA - database error redaction test",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests\\databaseConfig.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SkillNexa QA - full test suite",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"test"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SkillNexa QA - authentication tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/authentication.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SkillNexa QA - authentication tests rerun",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/authentication.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SkillNexa QA - profile tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/profile.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SkillNexa QA - resume tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/resume.test.js",
+				"tests/skillExtraction.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SkillNexa QA - assessment and career tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/careerAssessment.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SkillNexa QA - assessment workflow tests",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/careerAssessment.test.js",
+				"tests/assessmentWorkflow.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		},
+		{
+			"label": "SkillNexa QA - assessment workflow rerun",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--test",
+				"tests/careerAssessment.test.js",
+				"tests/assessmentWorkflow.test.js"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "test"
+		}
+	]
+}

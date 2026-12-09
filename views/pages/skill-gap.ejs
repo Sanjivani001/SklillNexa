@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %></title><link rel="stylesheet" href="/css/output.css"></head>
+<body class="bg-slate-50 text-slate-800"><%- include('../partials/navbar') %>
+<main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+  <a href="/careers" class="text-sm font-semibold text-violet-700">← Career recommendations</a>
+  <h1 class="mt-5 text-3xl font-black">Skill Gap Analysis</h1>
+  <form action="/skill-gap" method="GET" class="mt-5 flex flex-wrap items-end gap-3"><label class="text-sm font-semibold">Target role<select name="role" class="ml-3 rounded-lg border border-slate-300 px-3 py-2"><% careerRoles.forEach((role) => { %><option value="<%= role %>" <%= roleName === role ? 'selected' : '' %>><%= role %></option><% }) %></select></label><button class="rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white">Analyze</button></form>
+  <section class="mt-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+    <div class="flex items-end justify-between gap-4"><div><p class="text-sm text-slate-600">Target role</p><h2 class="mt-1 text-xl font-bold"><%= roleName %></h2></div><p class="text-2xl font-black text-violet-700"><%= gap.overallGap %>% gap</p></div>
+    <div class="mt-4 h-3 overflow-hidden rounded-full bg-slate-100"><div class="h-full bg-violet-600" style="width:<%= gap.overallGap %>%"></div></div>
+  </section>
+  <div class="mt-6 space-y-3"><% gap.gaps.forEach((item) => { %>
+    <article class="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-3"><div><h3 class="font-bold"><%= item.name %></h3><p class="mt-1 text-sm text-slate-600">Current: <strong><%= item.current %></strong></p></div><span class="rounded-full px-3 py-1 text-xs font-bold <%= item.priority === 'High' ? 'bg-rose-100 text-rose-800' : item.priority === 'Medium' ? 'bg-amber-100 text-amber-900' : 'bg-emerald-100 text-emerald-800' %>"><%= item.priority %> priority</span></div>
+      <div class="mt-4 h-2 overflow-hidden rounded-full bg-slate-100"><div class="h-full <%= item.gapPercentage >= 80 ? 'bg-rose-500' : item.gapPercentage >= 35 ? 'bg-amber-500' : 'bg-emerald-500' %>" style="width:<%= item.gapPercentage %>%"></div></div>
+      <p class="mt-2 text-sm text-slate-600"><%= item.gapPercentage %>% gap · <%= item.isMissing ? 'Missing from profile and assessed history.' : item.needsImprovement ? 'Needs demonstrated improvement.' : 'No high-priority gap identified.' %></p>
+    </article>
+  <% }) %></div>
+  <a href="/roadmap?role=<%= encodeURIComponent(roleName) %>" class="mt-6 inline-block rounded-lg bg-violet-700 px-5 py-3 text-sm font-semibold text-white">Generate learning roadmap</a>
+</main><%- include('../partials/footer') %></body></html>

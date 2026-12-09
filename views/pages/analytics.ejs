@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/output.css" />
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <%- include('../partials/navbar') %>
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <a href="/dashboard" class="text-sm font-semibold text-violet-700">← Dashboard</a>
+    <div class="mt-5">
+      <p class="text-sm font-semibold uppercase tracking-widest text-violet-600">Progress Analytics</p>
+      <h1 class="mt-2 text-3xl font-black text-slate-900">Your learning, at a glance</h1>
+      <p class="mt-2 text-slate-600">Metrics below are calculated from your saved profile, assessments, approved resume skills, roadmap, and learning activity.</p>
+    </div>
+
+    <section class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <article class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+        <p class="text-sm text-slate-600">Profile completion</p>
+        <p class="mt-2 text-3xl font-black text-violet-800"><%= insights.profileCompletion %>%</p>
+        <div class="mt-3 h-2 overflow-hidden rounded-full bg-violet-100" role="progressbar" aria-label="Profile completion" aria-valuenow="<%= insights.profileCompletion %>" aria-valuemin="0" aria-valuemax="100"><div class="h-full bg-violet-600" style="width:<%= insights.profileCompletion %>%"></div></div>
+      </article>
+      <article class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"><p class="text-sm text-slate-600">Approved resume skills</p><p class="mt-2 text-3xl font-black text-violet-800"><%= insights.approvedSkills.length %></p><p class="mt-1 text-xs text-slate-500"><%= insights.skills.length %> total skills in profile</p></article>
+      <article class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"><p class="text-sm text-slate-600">Assessment average</p><% if (assessmentAverage !== null) { %><p class="mt-2 text-3xl font-black text-violet-800"><%= assessmentAverage %>%</p><p class="mt-1 text-xs text-slate-500">Across <%= insights.attempts.length %> submitted attempts</p><% } else { %><p class="mt-2 text-sm text-slate-500">No assessment history yet.</p><% } %></article>
+      <article class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"><p class="text-sm text-slate-600">Roadmap completion</p><% if (insights.activeRoadmap) { %><p class="mt-2 text-3xl font-black text-violet-800"><%= insights.roadmapProgress %>%</p><p class="mt-1 text-xs text-slate-500"><%= insights.completedTasks %> of <%= insights.roadmapTasks.length %> tasks</p><% } else { %><p class="mt-2 text-sm text-slate-500">No roadmap saved yet.</p><% } %></article>
+    </section>
+
+    <section class="mt-6 grid gap-6 lg:grid-cols-2">
+      <article class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+        <div class="flex items-start justify-between gap-4"><div><h2 class="text-lg font-bold">Weekly learning activity</h2><p class="mt-1 text-sm text-slate-500">Completed assessments and roadmap steps per UTC day.</p></div><span class="rounded-full bg-violet-100 px-3 py-1 text-sm font-bold text-violet-900"><%= weeklyActivity.reduce((sum, day) => sum + day.count, 0) %> activities</span></div>
+        <% if (weeklyActivity.some((day) => day.count > 0)) { %>
+          <div class="mt-6 flex h-48 items-end gap-2 border-b border-slate-200 pb-2"><% weeklyActivity.forEach((day) => { const height = day.count ? Math.max(8, Math.round(day.count / weeklyMaximum * 100)) : 3; %><div class="flex h-full flex-1 flex-col items-center justify-end gap-2" title="<%= day.dateKey %>: <%= day.count %> activities"><span class="text-xs font-semibold text-slate-600"><%= day.count || '' %></span><div class="w-full max-w-10 rounded-t-lg bg-gradient-to-t from-violet-700 to-fuchsia-400" style="height:<%= height %>%"></div><span class="text-xs text-slate-500"><%= day.label %></span></div><% }) %></div>
+        <% } else { %><p class="mt-6 rounded-xl bg-slate-50 p-5 text-sm text-slate-600">No learning activity was recorded in the last seven days. Your saved history will appear here after you complete an assessment or roadmap task.</p><% } %>
+      </article>
+
+      <article class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+        <div class="flex items-start justify-between gap-4"><div><h2 class="text-lg font-bold">30-day learning activity</h2><p class="mt-1 text-sm text-slate-500">Daily count from saved activity records.</p></div><span class="rounded-full bg-sky-100 px-3 py-1 text-sm font-bold text-sky-900"><%= monthlyActivity.reduce((sum, day) => sum + day.count, 0) %> activities</span></div>
+        <% if (monthlyActivity.some((day) => day.count > 0)) { %>
+          <div class="mt-6 grid h-48 items-end gap-[2px] border-b border-slate-200 pb-2" style="grid-template-columns:repeat(30,minmax(0,1fr))"><% monthlyActivity.forEach((day) => { const height = day.count ? Math.max(8, Math.round(day.count / monthlyMaximum * 100)) : 2; %><div class="flex h-full flex-col items-center justify-end" title="<%= day.dateKey %>: <%= day.count %> activities"><div class="w-full rounded-t-sm <%= day.count ? 'bg-sky-500' : 'bg-slate-100' %>" style="height:<%= height %>%"></div></div><% }) %></div>
+          <div class="mt-2 flex justify-between text-xs text-slate-500"><span><%= monthlyActivity[0].dateKey %></span><span><%= monthlyActivity[monthlyActivity.length - 1].dateKey %></span></div>
+        <% } else { %><p class="mt-6 rounded-xl bg-slate-50 p-5 text-sm text-slate-600">No assessment or task completions are recorded in the last 30 days.</p><% } %>
+      </article>
+    </section>
+
+    <section class="mt-6 grid gap-6 lg:grid-cols-3">
+      <article class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+        <h2 class="text-lg font-bold">Learning streak and rewards</h2>
+        <p class="mt-3 text-2xl font-black text-violet-800"><%= progress.streak %> day streak</p>
+        <p class="mt-1 text-sm text-slate-600">Longest saved streak: <%= progress.longestStreak %> days · <%= progress.xp %> XP</p>
+        <p class="mt-1 text-sm text-slate-600">NexaPanda level: <%= companionLevel.name %></p>
+        <% if (progress.achievements.length) { %><ul class="mt-4 space-y-2"><% progress.achievements.forEach((achievement) => { %><li class="rounded-lg bg-violet-50 p-3"><strong><%= achievement.name %></strong><p class="text-sm text-slate-600"><%= achievement.detail %></p></li><% }) %></ul><% } else { %><p class="mt-4 text-sm text-slate-500">Complete a saved assessment or roadmap task to earn your first achievement.</p><% } %>
+      </article>
+
+      <article class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+        <h2 class="text-lg font-bold">Assessment score movement</h2>
+        <% if (insights.attempts.length > 1) { %>
+          <% if (improvements.length) { %><ul class="mt-4 space-y-3"><% improvements.forEach((item) => { %><li class="flex items-center justify-between gap-3 rounded-lg bg-emerald-50 p-3"><span class="font-medium"><%= item.skill %></span><span class="text-sm font-bold text-emerald-800">+<%= item.increase %> points · <%= item.previousScore %>% → <%= item.score %>%</span></li><% }) %></ul><% } else { %><p class="mt-4 text-sm text-slate-600">No higher score is recorded yet for a repeated skill and difficulty. Keep practicing—results are shown only when comparable attempts exist.</p><% } %>
+        <% } else { %><p class="mt-4 text-sm text-slate-600">Complete repeat assessments at the same difficulty to see saved score movement.</p><% } %>
+        <h3 class="mt-6 font-semibold">Saved proficiency improvements</h3>
+        <% if (proficiencyImprovements.length) { %><ul class="mt-3 space-y-2"><% proficiencyImprovements.forEach((item) => { %><li class="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900"><strong><%= item.skill %></strong> · <%= item.difficulty %>: <%= item.first %> → <%= item.latest %></li><% }) %></ul><% } else { %><p class="mt-2 text-sm text-slate-600">No increase is recorded yet across repeated assessments of the same skill and difficulty.</p><% } %>
+      </article>
+
+      <article class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+        <h2 class="text-lg font-bold">Skill gap change</h2>
+        <p class="mt-3 text-sm text-slate-600">Current estimated gap for <strong><%= insights.gap ? insights.gap.roleName : 'your leading match' %></strong>: <strong><%= insights.gap ? insights.gap.overallGap : 0 %>%</strong></p>
+        <% if (gapReduction === null) { %><p class="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">A baseline was saved today. Visit analytics on a later day to compare observed gap changes.</p><% } else if (gapReduction > 0) { %><p class="mt-3 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Gap decreased by <%= gapReduction %> percentage points since the previous daily snapshot.</p><% } else if (gapReduction < 0) { %><p class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">The current measured gap is <%= Math.abs(gapReduction) %> points higher than the previous snapshot. This may reflect updated profile or assessment data.</p><% } else { %><p class="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">No gap change since the previous daily snapshot.</p><% } %>
+      </article>
+    </section>
+    <p class="mt-6 text-xs text-slate-500">Streak dates and activity charts use UTC day boundaries. Assessment scores are compared only within the same skill and difficulty.</p>
+  </main>
+  <%- include('../partials/footer') %>
+</body>
+</html>

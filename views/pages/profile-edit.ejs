@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/output.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-800">
+    <%- include('../partials/navbar') %>
+
+    <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <a href="/profile" class="text-sm font-semibold text-violet-700 hover:text-violet-900">← Back to profile</a>
+        <p class="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-violet-600">Profile settings</p>
+        <h1 class="mt-2 text-3xl font-black text-slate-900">Edit your profile</h1>
+        <p class="mt-2 text-slate-600">Add only information you want to share. Fields marked required must be completed.</p>
+      </div>
+
+      <% if (errors.length) { %>
+        <div role="alert" class="mb-6 rounded-xl border border-rose-200 bg-rose-50 p-5 text-rose-900">
+          <h2 class="font-bold">Please review the following:</h2>
+          <ul class="mt-2 list-inside list-disc space-y-1">
+            <% errors.forEach((error) => { %><li><%= error %></li><% }) %>
+          </ul>
+        </div>
+      <% } %>
+
+      <form action="/profile" method="POST" class="space-y-8">
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+          <h2 class="text-xl font-bold text-slate-900">Personal information</h2>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <label class="block text-sm font-semibold text-slate-700 sm:col-span-2">
+              Full name <span class="text-rose-600" aria-hidden="true">*</span>
+              <input name="fullName" type="text" required minlength="2" maxlength="100" autocomplete="name" value="<%= formData.fullName || '' %>" placeholder="Your full name" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Phone
+              <input name="phone" type="tel" maxlength="30" autocomplete="tel" value="<%= formData.phone || '' %>" placeholder="Your phone number" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Location
+              <input name="location" type="text" maxlength="120" autocomplete="address-level2" value="<%= formData.location || '' %>" placeholder="City, country" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Date of birth
+              <input name="dateOfBirth" type="date" value="<%= formData.dateOfBirth instanceof Date && !Number.isNaN(formData.dateOfBirth.getTime()) ? formData.dateOfBirth.toISOString().slice(0, 10) : (typeof formData.dateOfBirth === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(formData.dateOfBirth) ? formData.dateOfBirth : '') %>" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Profile picture URL or existing local image path
+              <input name="profilePicture" type="text" maxlength="500" value="<%= formData.profilePicture || '' %>" placeholder="https://example.com/photo.jpg or /images/photo.jpg" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+              <span class="mt-1 block font-normal text-slate-500">Image uploads are not available in this phase.</span>
+            </label>
+            <label class="block text-sm font-semibold text-slate-700 sm:col-span-2">
+              Professional bio
+              <textarea name="professionalBio" rows="4" maxlength="1000" placeholder="A short introduction about your interests and experience" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200"><%= formData.professionalBio || '' %></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+          <h2 class="text-xl font-bold text-slate-900">Academic information</h2>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <label class="block text-sm font-semibold text-slate-700">
+              Institution
+              <input name="institution" type="text" maxlength="160" value="<%= formData.institution || '' %>" placeholder="School, college, or university" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Degree
+              <input name="degree" type="text" maxlength="120" value="<%= formData.degree || '' %>" placeholder="Degree or qualification" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Field of study
+              <input name="fieldOfStudy" type="text" maxlength="120" value="<%= formData.fieldOfStudy || '' %>" placeholder="For example, Computer Science" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Graduation year
+              <input name="graduationYear" type="number" min="1900" max="<%= new Date().getFullYear() + 20 %>" value="<%= formData.graduationYear || '' %>" placeholder="2027" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Current academic year
+              <input name="currentAcademicYear" type="text" maxlength="60" value="<%= formData.currentAcademicYear || '' %>" placeholder="For example, Year 3" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              GPA or percentage
+              <input name="gpaOrPercentage" type="text" maxlength="30" value="<%= formData.gpaOrPercentage || '' %>" placeholder="For example, 3.8 / 4.0 or 85%" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200" />
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Academic status
+              <select name="academicStatus" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200">
+                <option value="">Select a status</option>
+                <% [['studying', 'Currently studying'], ['graduated', 'Graduated'], ['seeking', 'Seeking admission'], ['other', 'Other']].forEach(([value, label]) => { %>
+                  <option value="<%= value %>" <%= formData.academicStatus === value ? 'selected' : '' %>><%= label %></option>
+                <% }) %>
+              </select>
+            </label>
+          </div>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+          <h2 class="text-xl font-bold text-slate-900">Career interests</h2>
+          <p class="mt-1 text-sm text-slate-500">Separate multiple domains or roles with commas.</p>
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <label class="block text-sm font-semibold text-slate-700">
+              Preferred career domains
+              <textarea name="preferredCareerDomains" rows="3" placeholder="Technology, healthcare, design" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200"><%= Array.isArray(formData.preferredCareerDomains) ? formData.preferredCareerDomains.join(', ') : (formData.preferredCareerDomains || '') %></textarea>
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Preferred job roles
+              <textarea name="preferredJobRoles" rows="3" placeholder="Product designer, data analyst" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200"><%= Array.isArray(formData.preferredJobRoles) ? formData.preferredJobRoles.join(', ') : (formData.preferredJobRoles || '') %></textarea>
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Preferred work mode
+              <select name="preferredWorkMode" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200">
+                <option value="">Select a work mode</option>
+                <% [['remote', 'Remote'], ['hybrid', 'Hybrid'], ['onsite', 'On-site'], ['flexible', 'Flexible']].forEach(([value, label]) => { %>
+                  <option value="<%= value %>" <%= formData.preferredWorkMode === value ? 'selected' : '' %>><%= label %></option>
+                <% }) %>
+              </select>
+            </label>
+            <label class="block text-sm font-semibold text-slate-700">
+              Career goals
+              <textarea name="careerGoals" rows="3" maxlength="1000" placeholder="What would you like to work toward?" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2.5 font-normal shadow-sm focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-200"><%= formData.careerGoals || '' %></textarea>
+            </label>
+          </div>
+          <div class="mt-6 flex justify-end">
+            <button type="submit" class="rounded-lg bg-violet-700 px-5 py-3 font-semibold text-white shadow-sm hover:bg-violet-800 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2">Save personal, academic, and career details</button>
+          </div>
+        </section>
+      </form>
+
+      <section class="mt-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-900">Skills</h2>
+        <p class="mt-1 text-sm text-slate-500">Add skills one at a time or add several rows before saving.</p>
+        <% if (profile && profile.skills.length) { %>
+          <div class="mt-5 space-y-4">
+            <% profile.skills.forEach((skill) => { %>
+              <div class="rounded-xl border border-slate-200 p-4">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <form action="/profile/skills" method="POST" class="grid flex-1 gap-4 sm:grid-cols-2">
+                    <input type="hidden" name="skillId" value="<%= skill._id %>" />
+                    <label class="text-sm font-semibold text-slate-700">Skill name<input name="name" required maxlength="80" value="<%= skill.name %>" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <label class="text-sm font-semibold text-slate-700">Category<select name="category" required class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"><option value="technical" <%= skill.category === 'technical' ? 'selected' : '' %>>Technical</option><option value="soft" <%= skill.category === 'soft' ? 'selected' : '' %>>Soft</option></select></label>
+                    <label class="text-sm font-semibold text-slate-700">Proficiency<select name="proficiencyLevel" required class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"><% ['beginner', 'intermediate', 'advanced', 'expert', 'not_assessed'].forEach((level) => { %><option value="<%= level %>" <%= skill.proficiencyLevel === level ? 'selected' : '' %>><%= level === 'not_assessed' ? 'Not assessed' : level.charAt(0).toUpperCase() + level.slice(1) %></option><% }) %></select></label>
+                    <label class="text-sm font-semibold text-slate-700">Years of experience<input name="yearsOfExperience" type="number" min="0" max="80" step="0.5" value="<%= skill.yearsOfExperience === undefined ? '' : skill.yearsOfExperience %>" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <div class="sm:col-span-2"><button type="submit" class="rounded-lg border border-violet-300 px-4 py-2 text-sm font-semibold text-violet-800 hover:bg-violet-50">Update skill</button></div>
+                  </form>
+                  <form action="/profile/skills/<%= skill._id %>/delete" method="POST"><button type="submit" class="rounded-lg px-3 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50" aria-label="Remove <%= skill.name %>">Remove</button></form>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+        <form action="/profile/skills" method="POST" class="mt-5">
+          <div id="new-skills" class="space-y-4"></div>
+          <template id="skill-row-template">
+            <div data-repeat-row class="rounded-xl border border-violet-200 bg-violet-50/50 p-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-semibold text-slate-700">Skill name<input name="name" maxlength="80" placeholder="For example, JavaScript" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+                <label class="text-sm font-semibold text-slate-700">Category<select name="category" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"><option value="">Choose category</option><option value="technical">Technical</option><option value="soft">Soft</option></select></label>
+                <label class="text-sm font-semibold text-slate-700">Proficiency<select name="proficiencyLevel" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"><option value="">Choose level</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option><option value="expert">Expert</option><option value="not_assessed">Not assessed</option></select></label>
+                <label class="text-sm font-semibold text-slate-700">Years of experience<input name="yearsOfExperience" type="number" min="0" max="80" step="0.5" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+              </div>
+              <button type="button" data-remove-row class="mt-3 text-sm font-semibold text-rose-700 hover:text-rose-900">Remove this row</button>
+            </div>
+          </template>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="button" data-add-row="skill-row-template" data-target="new-skills" class="rounded-lg border border-violet-300 px-4 py-2.5 text-sm font-semibold text-violet-800 hover:bg-violet-50">Add another skill</button>
+            <button type="submit" class="rounded-lg bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-800">Save new skills</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="mt-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-900">Certifications</h2>
+        <% if (profile && profile.certifications.length) { %>
+          <div class="mt-5 space-y-4">
+            <% profile.certifications.forEach((certificate) => { %>
+              <div class="rounded-xl border border-slate-200 p-4">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <form action="/profile/certifications" method="POST" class="grid flex-1 gap-4 sm:grid-cols-2">
+                    <input type="hidden" name="certificateId" value="<%= certificate._id %>" />
+                    <label class="text-sm font-semibold text-slate-700">Certificate name<input name="certificateName" required maxlength="120" value="<%= certificate.certificateName %>" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <label class="text-sm font-semibold text-slate-700">Issuing organization<input name="issuingOrganization" required maxlength="120" value="<%= certificate.issuingOrganization %>" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <label class="text-sm font-semibold text-slate-700">Issue date<input name="issueDate" type="date" value="<%= certificate.issueDate ? new Date(certificate.issueDate).toISOString().slice(0, 10) : '' %>" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <label class="text-sm font-semibold text-slate-700">Credential URL<input name="credentialUrl" type="url" maxlength="500" value="<%= certificate.credentialUrl || '' %>" placeholder="https://" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <div class="sm:col-span-2"><button type="submit" class="rounded-lg border border-violet-300 px-4 py-2 text-sm font-semibold text-violet-800 hover:bg-violet-50">Update certification</button></div>
+                  </form>
+                  <form action="/profile/certifications/<%= certificate._id %>/delete" method="POST"><button type="submit" class="rounded-lg px-3 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50" aria-label="Remove <%= certificate.certificateName %>">Remove</button></form>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+        <form action="/profile/certifications" method="POST" class="mt-5">
+          <div id="new-certifications" class="space-y-4"></div>
+          <template id="certification-row-template">
+            <div data-repeat-row class="rounded-xl border border-violet-200 bg-violet-50/50 p-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-semibold text-slate-700">Certificate name<input name="certificateName" maxlength="120" placeholder="Certificate name" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+                <label class="text-sm font-semibold text-slate-700">Issuing organization<input name="issuingOrganization" maxlength="120" placeholder="Organization" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+                <label class="text-sm font-semibold text-slate-700">Issue date<input name="issueDate" type="date" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+                <label class="text-sm font-semibold text-slate-700">Credential URL<input name="credentialUrl" type="url" maxlength="500" placeholder="https://" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+              </div>
+              <button type="button" data-remove-row class="mt-3 text-sm font-semibold text-rose-700 hover:text-rose-900">Remove this row</button>
+            </div>
+          </template>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="button" data-add-row="certification-row-template" data-target="new-certifications" class="rounded-lg border border-violet-300 px-4 py-2.5 text-sm font-semibold text-violet-800 hover:bg-violet-50">Add another certification</button>
+            <button type="submit" class="rounded-lg bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-800">Save new certifications</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="mt-8 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <h2 class="text-xl font-bold text-slate-900">Projects</h2>
+        <% if (profile && profile.projects.length) { %>
+          <div class="mt-5 space-y-4">
+            <% profile.projects.forEach((project) => { %>
+              <div class="rounded-xl border border-slate-200 p-4">
+                <div class="flex flex-wrap items-start justify-between gap-4">
+                  <form action="/profile/projects" method="POST" class="grid flex-1 gap-4 sm:grid-cols-2">
+                    <input type="hidden" name="projectId" value="<%= project._id %>" />
+                    <label class="text-sm font-semibold text-slate-700">Project title<input name="title" required maxlength="120" value="<%= project.title %>" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <label class="text-sm font-semibold text-slate-700">Project status<select name="projectStatus" required class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"><% [['ongoing', 'Ongoing'], ['completed', 'Completed'], ['paused', 'Paused']].forEach(([value, label]) => { %><option value="<%= value %>" <%= project.projectStatus === value ? 'selected' : '' %>><%= label %></option><% }) %></select></label>
+                    <label class="text-sm font-semibold text-slate-700 sm:col-span-2">Description<textarea name="description" rows="3" required maxlength="2000" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal"><%= project.description %></textarea></label>
+                    <label class="text-sm font-semibold text-slate-700">Technologies (comma separated)<input name="technologies" value="<%= project.technologies.join(', ') %>" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <label class="text-sm font-semibold text-slate-700">Project URL<input name="projectUrl" type="url" maxlength="500" value="<%= project.projectUrl || '' %>" placeholder="https://" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <label class="text-sm font-semibold text-slate-700">Completion date<input name="completionDate" type="date" value="<%= project.completionDate ? new Date(project.completionDate).toISOString().slice(0, 10) : '' %>" class="mt-2 w-full rounded-lg border border-slate-300 px-3 py-2 font-normal" /></label>
+                    <div class="sm:col-span-2"><button type="submit" class="rounded-lg border border-violet-300 px-4 py-2 text-sm font-semibold text-violet-800 hover:bg-violet-50">Update project</button></div>
+                  </form>
+                  <form action="/profile/projects/<%= project._id %>/delete" method="POST"><button type="submit" class="rounded-lg px-3 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50" aria-label="Remove <%= project.title %>">Remove</button></form>
+                </div>
+              </div>
+            <% }) %>
+          </div>
+        <% } %>
+        <form action="/profile/projects" method="POST" class="mt-5">
+          <div id="new-projects" class="space-y-4"></div>
+          <template id="project-row-template">
+            <div data-repeat-row class="rounded-xl border border-violet-200 bg-violet-50/50 p-4">
+              <div class="grid gap-4 sm:grid-cols-2">
+                <label class="text-sm font-semibold text-slate-700">Project title<input name="title" maxlength="120" placeholder="Project title" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+                <label class="text-sm font-semibold text-slate-700">Project status<select name="projectStatus" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"><option value="">Choose status</option><option value="ongoing">Ongoing</option><option value="completed">Completed</option><option value="paused">Paused</option></select></label>
+                <label class="text-sm font-semibold text-slate-700 sm:col-span-2">Description<textarea name="description" rows="3" maxlength="2000" placeholder="What did you build?" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal"></textarea></label>
+                <label class="text-sm font-semibold text-slate-700">Technologies (comma separated)<input name="technologies" placeholder="Node.js, MongoDB" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+                <label class="text-sm font-semibold text-slate-700">Project URL<input name="projectUrl" type="url" maxlength="500" placeholder="https://" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+                <label class="text-sm font-semibold text-slate-700">Completion date<input name="completionDate" type="date" class="mt-2 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 font-normal" /></label>
+              </div>
+              <button type="button" data-remove-row class="mt-3 text-sm font-semibold text-rose-700 hover:text-rose-900">Remove this row</button>
+            </div>
+          </template>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="button" data-add-row="project-row-template" data-target="new-projects" class="rounded-lg border border-violet-300 px-4 py-2.5 text-sm font-semibold text-violet-800 hover:bg-violet-50">Add another project</button>
+            <button type="submit" class="rounded-lg bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-800">Save new projects</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

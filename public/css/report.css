@@ -1,0 +1,14 @@
+.readiness-report { max-width: 70rem; margin-inline: auto; }
+.readiness-score { background: linear-gradient(120deg, #ede9fe, #fce7f3 55%, #e0f2fe); }
+.readiness-dimension { break-inside: avoid; }
+
+@media print {
+  body { background: #fff !important; color: #111827 !important; }
+  nav, footer, .nexa-panda-widget, .print-hidden { display: none !important; }
+  main { max-width: none !important; padding: 0 !important; }
+  .readiness-report { max-width: none; }
+  .readiness-report section, .readiness-report article { box-shadow: none !important; break-inside: avoid; }
+  a { color: inherit !important; text-decoration: none !important; }
+  .readiness-report h1 { font-size: 24pt; }
+  .readiness-report section { margin-top: 12pt; }
+}

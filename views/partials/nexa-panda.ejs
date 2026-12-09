@@ -1,0 +1,63 @@
+<link rel="stylesheet" href="/css/nexa-panda.css" />
+<div id="nexa-panda-widget" class="nexa-panda-widget" aria-label="NexaPanda companion">
+  <div id="nexa-panda-toast" class="nexa-panda-toast" role="status" aria-live="polite"></div>
+  <button id="nexa-panda-toggle" class="nexa-panda-toggle" type="button" aria-expanded="false" aria-controls="nexa-panda-panel" aria-label="Open NexaPanda companion">
+    <span class="nexa-panda-character" data-panda-character data-mood="happy" aria-hidden="true">
+      <svg viewBox="0 0 120 120" class="nexa-panda-svg">
+        <ellipse cx="60" cy="108" rx="34" ry="7" fill="#c4b5fd" opacity=".45"/>
+        <circle class="panda-ear panda-ear-left" cx="30" cy="28" r="18" fill="#202238"/>
+        <circle class="panda-ear" cx="90" cy="28" r="18" fill="#202238"/>
+        <ellipse cx="60" cy="76" rx="40" ry="35" fill="#fff"/>
+        <ellipse cx="60" cy="46" rx="39" ry="35" fill="#fff"/>
+        <ellipse cx="40" cy="45" rx="10" ry="14" transform="rotate(25 40 45)" fill="#25263a"/>
+        <ellipse cx="80" cy="45" rx="10" ry="14" transform="rotate(-25 80 45)" fill="#25263a"/>
+        <ellipse class="panda-eye" cx="42" cy="45" rx="3" ry="4" fill="#fff"/>
+        <ellipse class="panda-eye" cx="78" cy="45" rx="3" ry="4" fill="#fff"/>
+        <circle cx="27" cy="66" r="7" fill="#f9a8d4" opacity=".65"/>
+        <circle cx="93" cy="66" r="7" fill="#f9a8d4" opacity=".65"/>
+        <ellipse cx="60" cy="58" rx="7" ry="5" fill="#25263a"/>
+        <path d="M56 64q4 5 8 0" fill="none" stroke="#25263a" stroke-width="2.5" stroke-linecap="round"/>
+        <ellipse cx="60" cy="94" rx="24" ry="17" fill="#fff"/>
+        <path d="M34 83q-12 8-7 19 6 6 14-1" fill="#25263a"/>
+        <path class="panda-arm panda-arm-right" d="M86 82q13 4 11 15-6 7-14-1" fill="#25263a"/>
+        <ellipse cx="46" cy="109" rx="12" ry="6" fill="#25263a"/>
+        <ellipse cx="74" cy="109" rx="12" ry="6" fill="#25263a"/>
+        <path class="panda-sleep-mark" d="M95 22l8-8h-7l7-7" fill="none" stroke="#8b5cf6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+    <span class="nexa-panda-level" id="nexa-panda-level">NexaPanda</span>
+    <span class="nexa-panda-xp" id="nexa-panda-xp">Loading…</span>
+  </button>
+  <section id="nexa-panda-panel" class="nexa-panda-panel" aria-labelledby="nexa-panda-heading" hidden>
+    <header class="nexa-panda-panel-header">
+      <div>
+        <h2 id="nexa-panda-heading">NexaPanda</h2>
+        <p><span id="nexa-panda-energy">Energy —</span> · <span id="nexa-panda-streak">0 day streak</span></p>
+      </div>
+      <button id="nexa-panda-close" type="button" class="nexa-panda-close" aria-label="Close companion">×</button>
+    </header>
+    <p id="nexa-panda-reminder" class="nexa-panda-reminder" hidden></p>
+    <div id="nexa-panda-messages" class="nexa-panda-messages" aria-live="polite">
+      <p class="nexa-panda-message nexa-panda-message-bot">Hi! Ask me about your saved progress, assessments, career matches, skill gaps, or roadmap.</p>
+    </div>
+    <div class="nexa-panda-prompts" aria-label="Suggested questions">
+      <button type="button" data-panda-prompt="How is my progress?">My progress</button>
+      <button type="button" data-panda-prompt="What is my next roadmap task?">Next step</button>
+      <button type="button" data-panda-prompt="What career do you recommend?">Career match</button>
+    </div>
+    <form id="nexa-panda-chat-form" class="nexa-panda-chat-form">
+      <label class="sr-only" for="nexa-panda-input">Ask NexaPanda</label>
+      <input id="nexa-panda-input" name="message" maxlength="500" autocomplete="off" placeholder="Ask about your saved data…" required />
+      <button type="submit">Send</button>
+    </form>
+    <details class="nexa-panda-settings">
+      <summary>Companion settings</summary>
+      <label><input type="checkbox" name="reducedMotion"> Reduced motion</label>
+      <label><input type="checkbox" name="pauseAnimations"> Pause animations</label>
+      <label><input type="checkbox" name="muteSound"> Mute sound</label>
+      <label><input type="checkbox" name="disableReminders"> Disable reminders</label>
+      <p id="nexa-panda-settings-status" role="status"></p>
+    </details>
+  </section>
+</div>
+<script src="/js/nexa-panda.js" defer></script>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/output.css" />
+  </head>
+  <body class="bg-slate-50 text-slate-800">
+    <%- include('../partials/navbar') %>
+
+    <main class="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-violet-600">Student profile</p>
+          <h1 class="mt-2 text-3xl font-black text-slate-900">Your profile</h1>
+        </div>
+        <a href="/profile/edit" class="rounded-lg bg-violet-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-800 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2">Edit profile</a>
+      </div>
+
+      <% if (successMessage) { %>
+        <div role="status" class="mb-6 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-800"><%= successMessage %></div>
+      <% } %>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <div class="flex flex-col gap-6 sm:flex-row sm:items-center">
+          <% if (profile && profile.profilePicture) { %>
+            <img src="<%= profile.profilePicture %>" alt="Profile picture of <%= profile.fullName %>" class="h-24 w-24 rounded-2xl object-cover ring-4 ring-violet-100" />
+          <% } else { %>
+            <div aria-hidden="true" class="flex h-24 w-24 items-center justify-center rounded-2xl bg-violet-100 text-3xl font-bold text-violet-700">
+              <%= profile && profile.fullName ? profile.fullName.trim().charAt(0).toUpperCase() : (currentUser && currentUser.fullName ? currentUser.fullName.trim().charAt(0).toUpperCase() : '?') %>
+            </div>
+          <% } %>
+          <div class="min-w-0 flex-1">
+            <h2 class="text-2xl font-bold text-slate-900"><%= profile && profile.fullName ? profile.fullName : (currentUser ? currentUser.fullName : 'Student') %></h2>
+            <% if (profile && profile.professionalBio) { %>
+              <p class="mt-2 whitespace-pre-line text-slate-600"><%= profile.professionalBio %></p>
+            <% } else { %>
+              <p class="mt-2 text-slate-500">Add a short professional bio to introduce yourself.</p>
+            <% } %>
+            <% if (profile && profile.location) { %>
+              <p class="mt-2 text-sm text-slate-500"><%= profile.location %></p>
+            <% } %>
+          </div>
+          <div class="w-full sm:w-52">
+            <div class="flex items-center justify-between text-sm font-semibold text-slate-700">
+              <span>Profile completion</span>
+              <span><%= completion %>%</span>
+            </div>
+            <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-violet-100" role="progressbar" aria-label="Profile completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= completion %>">
+              <div class="h-full rounded-full bg-violet-600" style="width: <%= completion %>%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <% if (!profile) { %>
+        <section class="mt-6 rounded-2xl border border-violet-200 bg-violet-50 p-6">
+          <h2 class="text-lg font-bold text-violet-950">Let’s build your student profile</h2>
+          <p class="mt-2 text-violet-900">Add your academic background, skills, and career interests to get started. Your information will appear here after you save it.</p>
+          <a href="/profile/edit" class="mt-4 inline-flex rounded-lg bg-violet-700 px-4 py-2.5 font-semibold text-white hover:bg-violet-800">Complete your profile</a>
+        </section>
+      <% } %>
+
+      <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <h2 class="text-lg font-bold text-slate-900">Personal information</h2>
+          <% if (profile) { %>
+            <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div><dt class="text-sm text-slate-500">Phone</dt><dd class="mt-1 font-medium"><%= profile.phone || 'Not provided' %></dd></div>
+              <div><dt class="text-sm text-slate-500">Location</dt><dd class="mt-1 font-medium"><%= profile.location || 'Not provided' %></dd></div>
+              <div><dt class="text-sm text-slate-500">Date of birth</dt><dd class="mt-1 font-medium"><%= profile.dateOfBirth ? new Date(profile.dateOfBirth).toLocaleDateString() : 'Not provided' %></dd></div>
+              <div><dt class="text-sm text-slate-500">Profile picture</dt><dd class="mt-1 font-medium"><%= profile.profilePicture ? 'Added' : 'Not provided' %></dd></div>
+            </dl>
+          <% } else { %>
+            <p class="mt-3 text-slate-500">Your contact details and introduction will appear here.</p>
+          <% } %>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <h2 class="text-lg font-bold text-slate-900">Academic background</h2>
+          <% if (profile && (profile.institution || profile.degree || profile.fieldOfStudy || profile.graduationYear || profile.currentAcademicYear || profile.gpaOrPercentage || profile.academicStatus)) { %>
+            <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div><dt class="text-sm text-slate-500">Institution</dt><dd class="mt-1 font-medium"><%= profile.institution || 'Not provided' %></dd></div>
+              <div><dt class="text-sm text-slate-500">Degree</dt><dd class="mt-1 font-medium"><%= profile.degree || 'Not provided' %></dd></div>
+              <div><dt class="text-sm text-slate-500">Field of study</dt><dd class="mt-1 font-medium"><%= profile.fieldOfStudy || 'Not provided' %></dd></div>
+              <div><dt class="text-sm text-slate-500">Graduation year</dt><dd class="mt-1 font-medium"><%= profile.graduationYear || 'Not provided' %></dd></div>
+              <div><dt class="text-sm text-slate-500">Academic year</dt><dd class="mt-1 font-medium"><%= profile.currentAcademicYear || 'Not provided' %></dd></div>
+              <div><dt class="text-sm text-slate-500">GPA or percentage</dt><dd class="mt-1 font-medium"><%= profile.gpaOrPercentage || 'Not provided' %></dd></div>
+              <div><dt class="text-sm text-slate-500">Status</dt><dd class="mt-1 font-medium"><%= profile.academicStatus || 'Not provided' %></dd></div>
+            </dl>
+          <% } else { %>
+            <p class="mt-3 text-slate-500">Add your institution, degree, and study details when you are ready.</p>
+          <% } %>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <h2 class="text-lg font-bold text-slate-900">Skills</h2>
+          <% if (profile && profile.skills.length) { %>
+            <ul class="mt-4 space-y-3">
+              <% profile.skills.forEach((skill) => { %>
+                <li class="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-violet-50 px-4 py-3">
+                  <span class="font-semibold text-slate-900"><%= skill.name %></span>
+                  <span class="text-sm capitalize text-violet-800"><%= skill.category %> · <%= skill.proficiencyLevel === 'not_assessed' ? 'Not assessed' : skill.proficiencyLevel %><% if (skill.yearsOfExperience !== undefined) { %> · <%= skill.yearsOfExperience %> years<% } %></span>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p class="mt-3 text-slate-500">No skills added yet. Add skills and proficiency levels to showcase your strengths.</p>
+          <% } %>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <h2 class="text-lg font-bold text-slate-900">Career interests</h2>
+          <% if (profile && (profile.preferredCareerDomains.length || profile.preferredJobRoles.length || profile.preferredWorkMode || profile.careerGoals)) { %>
+            <% if (profile.preferredCareerDomains.length) { %><p class="mt-4"><span class="font-semibold">Domains:</span> <%= profile.preferredCareerDomains.join(', ') %></p><% } %>
+            <% if (profile.preferredJobRoles.length) { %><p class="mt-3"><span class="font-semibold">Roles:</span> <%= profile.preferredJobRoles.join(', ') %></p><% } %>
+            <% if (profile.preferredWorkMode) { %><p class="mt-3"><span class="font-semibold">Work mode:</span> <span class="capitalize"><%= profile.preferredWorkMode %></span></p><% } %>
+            <% if (profile.careerGoals) { %><p class="mt-3 whitespace-pre-line text-slate-600"><%= profile.careerGoals %></p><% } %>
+          <% } else { %>
+            <p class="mt-3 text-slate-500">Share the career domains and roles that interest you.</p>
+          <% } %>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+          <h2 class="text-lg font-bold text-slate-900">Certifications</h2>
+          <% if (profile && profile.certifications.length) { %>
+            <ul class="mt-4 space-y-4">
+              <% profile.certifications.forEach((certificate) => { %>
+                <li class="rounded-xl border border-slate-200 p-4">
+                  <h3 class="font-semibold text-slate-900"><%= certificate.certificateName %></h3>
+                  <p class="mt-1 text-sm text-slate-600"><%= certificate.issuingOrganization %><% if (certificate.issueDate) { %> · <%= new Date(certificate.issueDate).toLocaleDateString() %><% } %></p>
+                  <% if (certificate.credentialUrl) { %><p class="mt-2 break-all text-sm text-violet-700"><%= certificate.credentialUrl %></p><% } %>
+                </li>
+              <% }) %>
+            </ul>
+          <% } else { %>
+            <p class="mt-3 text-slate-500">Certifications you add will appear here.</p>
+          <% } %>
+        </section>
+
+        <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-2">
+          <h2 class="text-lg font-bold text-slate-900">Projects</h2>
+          <% if (profile && profile.projects.length) { %>
+            <div class="mt-4 grid gap-4 md:grid-cols-2">
+              <% profile.projects.forEach((project) => { %>
+                <article class="rounded-xl border border-slate-200 p-5">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <h3 class="font-semibold text-slate-900"><%= project.title %></h3>
+                    <span class="rounded-full bg-violet-100 px-3 py-1 text-xs font-semibold capitalize text-violet-800"><%= project.projectStatus %></span>
+                  </div>
+                  <p class="mt-3 whitespace-pre-line text-sm text-slate-600"><%= project.description %></p>
+                  <% if (project.technologies.length) { %><p class="mt-3 text-sm"><span class="font-semibold">Technologies:</span> <%= project.technologies.join(', ') %></p><% } %>
+                  <% if (project.completionDate) { %><p class="mt-2 text-sm text-slate-500">Completion date: <%= new Date(project.completionDate).toLocaleDateString() %></p><% } %>
+                  <% if (project.projectUrl) { %><p class="mt-2 break-all text-sm text-violet-700"><%= project.projectUrl %></p><% } %>
+                </article>
+              <% }) %>
+            </div>
+          <% } else { %>
+            <p class="mt-3 text-slate-500">Add a project to share work you have completed or are currently building.</p>
+          <% } %>
+        </section>
+      </div>
+
+      <div class="mt-8 text-center">
+        <a href="/profile/edit" class="font-semibold text-violet-700 hover:text-violet-900">Update your profile information</a>
+      </div>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

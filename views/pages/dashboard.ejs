@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <link rel="stylesheet" href="/css/output.css" />
+  </head>
+  <body class="bg-slate-100 text-slate-800">
+    <%- include('../partials/navbar') %>
+
+    <main class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <div class="mb-8">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-violet-600">Dashboard</p>
+        <h1 class="mt-2 text-3xl font-black text-slate-900">Welcome back, <%= user && user.fullName ? user.fullName : 'learner' %></h1>
+      </div>
+
+      <section class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-6">
+          <div>
+            <p class="text-sm font-semibold uppercase tracking-[0.15em] text-violet-600">Student profile</p>
+            <h2 class="mt-2 text-2xl font-bold text-slate-900"><%= profile && profile.fullName ? profile.fullName : user.fullName %></h2>
+            <% if (profile && (profile.institution || profile.degree)) { %>
+              <p class="mt-2 text-slate-600"><%= [profile.degree, profile.institution].filter(Boolean).join(' · ') %></p>
+            <% } else { %>
+              <p class="mt-2 text-slate-500">Add your institution and degree to complete your academic summary.</p>
+            <% } %>
+          </div>
+          <div class="min-w-[13rem]">
+            <div class="flex justify-between text-sm font-semibold text-slate-700">
+              <span>Profile completion</span>
+              <span><%= completion %>%</span>
+            </div>
+            <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-violet-100" role="progressbar" aria-label="Profile completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= completion %>">
+              <div class="h-full rounded-full bg-violet-600" style="width: <%= completion %>%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="mt-7 grid gap-4 sm:grid-cols-3">
+          <div class="rounded-xl bg-violet-50 p-4"><p class="text-sm text-slate-600">Approved resume skills</p><p class="mt-1 text-2xl font-bold text-violet-900"><%= approvedSkills.length %></p></div>
+          <div class="rounded-xl bg-violet-50 p-4"><p class="text-sm text-slate-600">Certifications</p><p class="mt-1 text-2xl font-bold text-violet-900"><%= profile ? profile.certifications.length : 0 %></p></div>
+          <div class="rounded-xl bg-violet-50 p-4"><p class="text-sm text-slate-600">Projects</p><p class="mt-1 text-2xl font-bold text-violet-900"><%= profile ? profile.projects.length : 0 %></p></div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <% if (!profile || completion < 100) { %>
+            <p class="text-sm text-slate-600"><%= profile ? 'Keep adding meaningful information to improve your profile.' : 'Your profile is ready to be created. Add your details to get started.' %></p>
+          <% } else { %>
+            <p class="text-sm font-medium text-emerald-700">Your profile checklist is complete.</p>
+          <% } %>
+          <a href="<%= profile ? '/profile' : '/profile/edit' %>" class="rounded-lg bg-violet-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-violet-800"><%= profile ? 'View profile' : 'Complete your profile' %></a>
+        </div>
+      </section>
+
+      <section class="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Resume</h2>
+          <% if (resumes.length) { %>
+            <p class="mt-1 text-sm text-slate-600">Latest: <%= resumes[0].originalFilename %> · <%= resumes[0].processingStatus %> · text <%= resumes[0].extractionStatus %></p>
+          <% } else { %>
+            <p class="mt-1 text-sm text-slate-600">Upload a PDF or DOCX resume to extract its text securely.</p>
+          <% } %>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/resume" class="rounded-lg border border-violet-300 px-5 py-2.5 text-sm font-semibold text-violet-800 hover:bg-violet-50">Manage resumes</a>
+        </div>
+      </section>
+
+      <section class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="/assessments" class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 hover:ring-violet-300">
+          <p class="text-sm font-semibold text-violet-700">Latest assessment</p>
+          <% if (latestAttempt) { %><p class="mt-2 text-xl font-bold text-slate-900"><%= latestAttempt.percentage %>%</p><p class="text-sm text-slate-600"><%= latestAttempt.skill %> · <%= latestAttempt.score %>/<%= latestAttempt.total %></p><% } else { %><p class="mt-2 text-sm text-slate-600">No assessments yet. Take one to establish a measured baseline.</p><% } %>
+        </a>
+        <a href="/careers" class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 hover:ring-violet-300">
+          <p class="text-sm font-semibold text-violet-700">Top career match</p>
+          <% if (topRole) { %><p class="mt-2 font-bold text-slate-900"><%= topRole.roleName %></p><p class="text-sm text-slate-600"><%= topRole.matchPercentage %>% indicative match</p><% } else { %><p class="mt-2 text-sm text-slate-600">Add profile skills to see career matches.</p><% } %>
+        </a>
+        <a href="/skill-gap" class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 hover:ring-violet-300">
+          <p class="text-sm font-semibold text-violet-700">Current skill gap</p>
+          <% if (gap) { %><p class="mt-2 text-xl font-bold text-slate-900"><%= gap.overallGap %>%</p><p class="text-sm text-slate-600">For <%= gap.roleName %></p><% } else { %><p class="mt-2 text-sm text-slate-600">Choose a role to analyze skill gaps.</p><% } %>
+        </a>
+        <a href="/roadmap" class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 hover:ring-violet-300">
+          <p class="text-sm font-semibold text-violet-700">Roadmap progress</p>
+          <% if (activeRoadmap) { %><p class="mt-2 text-xl font-bold text-slate-900"><%= roadmapProgress %>%</p><p class="text-sm text-slate-600"><%= activeRoadmap.targetRole %></p><div class="mt-3 h-2 overflow-hidden rounded-full bg-violet-100"><div class="h-full bg-violet-600" style="width:<%= roadmapProgress %>%"></div></div><% } else { %><p class="mt-2 text-sm text-slate-600">A role-specific plan appears here when generated.</p><% } %>
+        </a>
+      </section>
+
+      <section class="mt-6 grid gap-6 lg:grid-cols-3">
+        <div class="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div><p class="text-sm font-semibold uppercase tracking-wider text-violet-600">Your next steps</p><h2 class="mt-1 text-xl font-bold">Learning roadmap</h2></div>
+            <a href="/roadmap" class="text-sm font-semibold text-violet-700">Open full plan</a>
+          </div>
+          <% if (nextTasks.length) { %><ul class="mt-4 space-y-3"><% nextTasks.forEach((task) => { %><li class="rounded-xl bg-violet-50 p-4"><p class="font-semibold"><%= task.title %></p><p class="mt-1 text-sm text-slate-600">Week <%= task.weekNumber %> · Day <%= task.dayNumber %> · <%= task.estimatedMinutes %> min</p></li><% }) %></ul><% } else if (activeRoadmap) { %><p class="mt-4 rounded-xl bg-emerald-50 p-4 text-emerald-800">You have completed the tasks in this saved roadmap.</p><% } else { %><p class="mt-4 text-sm text-slate-600">Your role-based learning tasks will appear here after you open a roadmap.</p><% } %>
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-violet-100 via-pink-50 to-sky-100 p-6 ring-1 ring-violet-200">
+          <p class="text-sm font-semibold uppercase tracking-wider text-violet-700">NexaPanda</p>
+          <h2 class="mt-2 text-xl font-bold text-slate-900">A little progress adds up.</h2>
+          <p class="mt-2 text-sm text-slate-700"><%= companionSummary.level.name %> level · <%= companionSummary.xp %> XP</p>
+          <p class="mt-1 text-sm text-slate-700"><%= companionSummary.streak %> day learning streak</p>
+          <% if (companionSummary.achievements.length) { %><h3 class="mt-4 text-sm font-bold">Recent achievements</h3><ul class="mt-2 space-y-1 text-sm text-violet-900"><% companionSummary.achievements.forEach((achievement) => { %><li>✦ <%= achievement.name %></li><% }) %></ul><% } else { %><p class="mt-4 text-sm text-slate-600">Finish an assessment or roadmap task to earn your first XP.</p><% } %>
+          <button type="button" class="mt-4 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white" onclick="document.getElementById('nexa-panda-toggle').click()">Chat with NexaPanda</button>
+        </div>
+      </section>
+
+      <section class="mt-6 flex flex-wrap gap-3 rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+        <a href="/analytics" class="rounded-lg border border-violet-300 px-4 py-2 text-sm font-semibold text-violet-800 hover:bg-violet-50">Progress analytics</a>
+        <a href="/readiness" class="rounded-lg border border-violet-300 px-4 py-2 text-sm font-semibold text-violet-800 hover:bg-violet-50">Industry readiness report</a>
+        <a href="/profile" class="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Profile</a>
+      </section>
+    </main>
+
+    <%- include('../partials/footer') %>
+    <script src="/js/main.js"></script>
+  </body>
+</html>

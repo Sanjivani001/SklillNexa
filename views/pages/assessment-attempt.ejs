@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %></title><link rel="stylesheet" href="/css/output.css"></head>
+<body class="bg-slate-50 text-slate-800">
+<%- include('../partials/navbar') %>
+<main class="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
+  <a href="/assessments" class="text-sm font-semibold text-violet-700">← Assessment history</a>
+  <div class="mt-5 flex flex-wrap items-end justify-between gap-4"><div><p class="text-sm font-semibold uppercase tracking-widest text-violet-600"><%= attempt.difficulty %></p><h1 class="mt-2 text-3xl font-black"><%= attempt.skill %></h1></div><% if (attempt.timedMinutes && attempt.status !== 'submitted') { %><p class="rounded-lg bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900">Time remaining: <span id="assessment-countdown" data-started-at="<%= new Date(attempt.startedAt).getTime() %>" data-minutes="<%= attempt.timedMinutes %>"><%= attempt.timedMinutes %>:00</span></p><% } %></div>
+  <% if (attempt.requestedQuestionCount && attempt.questions.length < attempt.requestedQuestionCount) { %><p class="mt-3 rounded-xl bg-amber-50 p-4 text-amber-900">This skill and difficulty currently have <%= attempt.questions.length %> unique questions, fewer than the recommended <%= attempt.requestedQuestionCount %>. Your result is scored using the available questions.</p><% } %>
+  <% if (attempt.status === 'submitted') { %>
+    <section class="mt-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+      <p class="text-sm font-semibold text-slate-600">Final score</p><p class="mt-1 text-4xl font-black text-violet-700"><%= attempt.percentage %>%</p>
+      <p class="mt-2 text-slate-700"><%= attempt.score %> of <%= attempt.total %> correct · Updated proficiency: <strong><%= attempt.proficiencyLevel %></strong></p>
+    </section>
+    <div class="mt-6 space-y-4"><% attempt.questions.forEach((question, index) => { const result = attempt.results.find((item) => item.questionId === question.id); const answer = attempt.answers.find((item) => item.questionId === question.id); %>
+      <article class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+        <p class="font-bold"><%= index + 1 %>. <%= question.prompt %></p>
+        <ul class="mt-3 space-y-2"><% question.options.forEach((option, optionIndex) => { %><li class="rounded-lg px-3 py-2 text-sm <%= optionIndex === result.correctOption ? 'bg-emerald-100 text-emerald-900' : optionIndex === (answer && answer.selectedOption) ? 'bg-rose-100 text-rose-900' : 'bg-slate-50' %>"><%= option %><%= optionIndex === result.correctOption ? ' — Correct' : '' %></li><% }) %></ul>
+        <p class="mt-3 text-sm text-slate-600"><strong>Explanation:</strong> <%= result.explanation %></p>
+      </article>
+    <% }) %></div>
+  <% } else { %>
+    <form id="assessment-form" action="/assessments/<%= attempt._id %>/submit" method="POST" class="mt-6 space-y-4">
+      <% attempt.questions.forEach((question, index) => { %>
+        <fieldset class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200"><legend class="font-bold"><%= index + 1 %>. <%= question.prompt %></legend><div class="mt-3 space-y-2"><% question.options.forEach((option, optionIndex) => { %><label class="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-50"><input type="radio" name="answer_<%= question.id %>" value="<%= optionIndex %>" required class="text-violet-700"><span><%= option %></span></label><% }) %></div></fieldset>
+      <% }) %>
+      <button type="submit" class="rounded-lg bg-violet-700 px-5 py-3 text-sm font-semibold text-white">Submit assessment</button>
+    </form>
+  <% } %>
+</main>
+<%- include('../partials/footer') %>
+<% if (attempt.status !== 'submitted' && attempt.timedMinutes) { %>
+<script>
+  (() => {
+    const timer = document.getElementById('assessment-countdown');
+    const form = document.getElementById('assessment-form');
+    const deadline = Number(timer.dataset.startedAt) + Number(timer.dataset.minutes) * 60000;
+    const update = () => {
+      const remaining = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      timer.textContent = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}`;
+      if (remaining === 0) {
+        form.submit();
+        return;
+      }
+      window.setTimeout(update, 1000);
+    };
+    update();
+  })();
+</script>
+<% } %>
+</body></html>

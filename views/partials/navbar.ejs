@@ -1,0 +1,36 @@
+<nav class="bg-slate-900 text-white shadow-lg">
+  <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-cyan-500 text-lg font-bold text-slate-900">S</div>
+        <div>
+          <p class="text-lg font-semibold">SkillNexa</p>
+          <p class="text-xs text-slate-300">AI-Powered Career Intelligence</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 md:gap-6">
+        <a href="/" class="text-sm text-slate-200 hover:text-cyan-400">Home</a>
+        <% if (isAuthenticated) { %>
+          <a href="/dashboard" class="text-sm text-slate-200 hover:text-cyan-400">Dashboard</a>
+          <a href="/profile" class="text-sm text-slate-200 hover:text-cyan-400">Profile</a>
+          <a href="/resume" class="text-sm text-slate-200 hover:text-cyan-400">Resume</a>
+          <a href="/assessments" class="text-sm text-slate-200 hover:text-cyan-400">Assessments</a>
+          <a href="/careers" class="text-sm text-slate-200 hover:text-cyan-400">Careers</a>
+          <a href="/roadmap" class="text-sm text-slate-200 hover:text-cyan-400">Roadmap</a>
+          <a href="/analytics" class="text-sm text-slate-200 hover:text-cyan-400">Analytics</a>
+          <a href="/readiness" class="text-sm text-slate-200 hover:text-cyan-400">Readiness</a>
+          <form action="/logout" method="POST" class="m-0">
+            <button type="submit" class="rounded-md border border-cyan-400 px-3 py-1.5 text-sm font-medium text-cyan-300 transition hover:bg-cyan-500 hover:text-slate-900">Logout</button>
+          </form>
+        <% } else { %>
+          <a href="/login" class="text-sm text-slate-200 hover:text-cyan-400">Login</a>
+          <a href="/register" class="rounded-md bg-cyan-500 px-3 py-1.5 text-sm font-medium text-slate-900 transition hover:bg-cyan-400">Get Started</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+<% if (isAuthenticated) { %>
+  <%- include('./nexa-panda') %>
+<% } %>
